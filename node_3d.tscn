@@ -1,0 +1,73 @@
+[gd_scene load_steps=9 format=3 uid="uid://c2morvncn0dd2"]
+
+[ext_resource type="Shader" uid="uid://cnkcxwonix7k7" path="res://shaders/node_3d.gdshader" id="1_a202f"]
+[ext_resource type="Script" uid="uid://bbhnwsvdlheh" path="res://mesh_instance_3d.gd" id="2_noarx"]
+
+[sub_resource type="Environment" id="Environment_4xowi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_noarx"]
+render_priority = 0
+shader = ExtResource("1_a202f")
+shader_parameter/_amount = 0.30000000447036
+shader_parameter/_Time = 1.0
+shader_parameter/_Noise_Time = 0.0
+shader_parameter/_stripes = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xowi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a202f"]
+render_priority = 0
+shader = ExtResource("1_a202f")
+shader_parameter/_amount = 0.10000000149012
+shader_parameter/_Time = 1.0
+shader_parameter/_Noise_Time = 1.60000002384192
+shader_parameter/_stripes = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_noarx"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.5151365, 0.8513626, -0.099076614, -0.85557216, 0.51768357, -3.1872547e-09, 0.051290333, 0.08476719, 0.9950798, 0, 4.016757, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9716957, 2.1098878, 4.722505)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4xowi")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9715998, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+material_override = SubResource("ShaderMaterial_noarx")
+mesh = SubResource("BoxMesh_4xowi")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("BoxShape3D_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.708385, 3.1409254)
+material_override = SubResource("ShaderMaterial_a202f")
+mesh = SubResource("CapsuleMesh_noarx")
+script = ExtResource("2_noarx")
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.5
+offset_top = -79.0
+offset_right = 135.5
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 116
+text = "label"
+horizontal_alignment = 1
+vertical_alignment = 1
